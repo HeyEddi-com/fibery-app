@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "fibery-app"
+version = "0.1.0"
+description = "A cross-platform Fibery.io client with Qt WebEngine (XCB), pywebview, and Kivy mobile support."
+authors = ["Eddi <eddi@heyeddi.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.10, <3.14"
+plyer = "^2.1.0"
+pywebview = "^5.0"
+pygobject = "^3.54.3"
+pyside6 = "^6.9.3"
+
+[tool.poetry.group.mobile]
+optional = true
+
+[tool.poetry.group.mobile.dependencies]
+kivy = "^2.3.0"
+pyobjus = "^1.2.3"
+
+[tool.poetry.group.dev.dependencies]
+buildozer = "^1.5.0"
+poethepoet = "^0.25.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poe.tasks]
+run = "python -m fibery_app.main"
+run-qt = "env FIBERY_USE_QT=true python -m fibery_app.main"
+test-backends = "python test_backends.py"
+build_android = "poetry install --only mobile && buildozer android debug"
+build_ios = "poetry install --only mobile && buildozer ios debug"
+build_linux = "poetry install --no-dev && buildozer linux debug"
+build_osx = "poetry install --no-dev && buildozer osx debug"
