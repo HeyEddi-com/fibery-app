@@ -25,7 +25,9 @@ MANIFEST
 
 # PyInstaller
 *.manifest
+# Only ignore PyInstaller spec files, not buildozer.spec
 *.spec
+!buildozer.spec
 
 # Installer logs
 pip-log.txt
