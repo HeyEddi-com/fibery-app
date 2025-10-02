@@ -1,0 +1,23 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Fibery App
+Comment=Cross-platform Fibery.io client with Qt WebEngine support
+GenericName=Fibery Client
+Exec=fibery-app
+Icon=fibery-app
+Terminal=false
+StartupNotify=true
+Categories=Network;Office;ProjectManagement;
+Keywords=fibery;productivity;collaboration;workspace;qt;webengine;
+MimeType=x-scheme-handler/fibery;
+StartupWMClass=FiberyApp
+
+# Localization
+Name[en]=Fibery App
+Comment[en]=Cross-platform Fibery.io client with Qt WebEngine support
+
+# Application metadata
+X-GNOME-UsesNotifications=true
+X-KDE-HasTempFileOption=false
+X-KDE-ProtocolInfo=

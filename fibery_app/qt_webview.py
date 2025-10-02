@@ -192,8 +192,21 @@ def create_qt_application() -> QApplication:
 
     app = QApplication(sys.argv)
     app.setApplicationName("Fibery App")
+    app.setApplicationDisplayName("Fibery App")
     app.setApplicationVersion("1.0")
     app.setOrganizationName("HeyEddi")
+    app.setOrganizationDomain("heyeddi.com")
+    app.setDesktopFileName("fibery-app")
+
+    # Set application metadata for better system integration
+    if hasattr(app, 'setWindowIcon'):
+        # Set window icon if available (helps with notifications)
+        try:
+            from PySide6.QtGui import QIcon
+            # Use default application icon or set custom one
+            app.setWindowIcon(QIcon.fromTheme("applications-internet", QIcon()))
+        except:
+            pass
 
     return app
 

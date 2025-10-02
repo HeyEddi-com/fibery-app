@@ -108,6 +108,12 @@ poe build_android    # Android APK
 poe build_ios        # iOS package  
 poe build_linux      # Linux package
 poe build_osx        # macOS package
+
+# Testing and integration
+poe test-backends       # Test both Qt and pywebview backends
+poe test-notifications  # Test notification system
+poe install-desktop     # Install desktop integration (Linux)
+poe uninstall-desktop   # Remove desktop integration
 ```
 
 ## Technical Details
@@ -188,6 +194,30 @@ sudo dnf install python3-dbus      # Fedora/RHEL
 # Or via pip (if system package unavailable)
 pip install dbus-python
 ```
+
+### "Unknown app" in Notifications
+
+If notifications show "Unknown app" instead of "Fibery App":
+
+1. **Install desktop integration** (recommended):
+   ```bash
+   poe install-desktop
+   ```
+
+2. **Test notifications**:
+   ```bash
+   poe test-notifications
+   ```
+
+3. **Manual fix**: The issue occurs when `app_name` parameter is missing from notification calls. All notification calls in the codebase now include:
+   ```python
+   notification.notify(
+       title='Fibery App',
+       message='Your message',
+       app_name='Fibery App',  # This fixes "Unknown app"
+       timeout=5
+   )
+   ```
 
 ## Performance Notes
 

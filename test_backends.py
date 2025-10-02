@@ -144,6 +144,8 @@ def test_notifications():
             notification.notify(
                 title='Fibery App Test',
                 message='Testing notification system',
+                app_name='Fibery',
+                app_icon=None,
                 timeout=1
             )
             print("✓ Notification system functional")

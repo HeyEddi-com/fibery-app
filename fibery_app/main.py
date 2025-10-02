@@ -22,7 +22,9 @@ def run_desktop_qt():
         try:
             notification.notify(
                 title='Fibery App',
-                message='Starting Fibery app with Qt...'
+                message='Starting Fibery app with Qt...',
+                app_name='Fibery',
+                app_icon=None
             )
         except Exception:
             print("Notification system not available")
@@ -44,7 +46,9 @@ def run_desktop_webview():
         # We can still use plyer for notifications without a Kivy app
         notification.notify(
             title='Fibery App',
-            message='Starting the Fibery app...'
+            message='Starting the Fibery app...',
+            app_name='Fibery',
+            app_icon=None
         )
     except Exception:
         print("Notification system not available")
